@@ -1,0 +1,278 @@
+.screen-doctors {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    /* Вместо жёсткой высоты — пусть блок растягивается.
+       Если нужна высота не меньше 640px, сделайте так:
+       min-height: 640px; */
+    /* height: 640px; <-- убираем */
+    min-height: 640px;
+
+    padding: 10px 80px;
+    position: relative;
+    /* overflow: hidden; <-- убираем, чтобы текст не обрезался */
+}
+
+/* Зелёный круг на фоне */
+.green-circle {
+    position: absolute;
+    right: 6vw;
+    width: 400px;
+    height: 400px;
+    background-color: #12ca97;
+    border-radius: 50%;
+    z-index: -2; /* уходит в фон */
+    transition: transform 0.3s ease;
+    pointer-events: auto; /* Убедимся, что элемент получает события */
+}
+
+
+.green-circle:hover {
+    animation: greenCircleMove 1.5s ease infinite alternate;
+}
+
+@keyframes greenCircleMove {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(-10px, -10px); }
+    50%  { transform: translate(10px, -10px); }
+    75%  { transform: translate(10px, 10px); }
+    100% { transform: translate(-10px, 10px); }
+}
+
+/* Левая колонка (текст/кнопка) */
+.screen-doctors .frame {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 92px;
+
+    /* Лучше max-width, чтобы не было жёсткого ограничения */
+    max-width: 525px;
+    width: 100%;
+}
+
+/* Обёртка для заголовка и текста */
+.screen-doctors .texts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    width: fit-content; /* или 100%, если хотите полную ширину */
+}
+
+/* Заголовок */
+.screen-doctors .doctor-main-text {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+
+    color: #660ff1;
+    font-size: 60px;
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 90px;
+    margin-top: -1px;
+    position: relative;
+
+    /* Если хотите, чтобы на больших экранах заголовок не переносился,
+       оставьте nowrap. Но тогда при слишком узком контейнере текст может вылезти.
+       В мобильном медиа-запросе вы уже делаете white-space: normal. */
+    white-space: nowrap;
+    width: fit-content;
+}
+
+/* Цвет для отдельных слов в заголовке */
+.screen-doctors span {
+    color: #12ca97;
+    letter-spacing: -1.8px;
+}
+
+.screen-doctors .text-wrapper-2 {
+    color: #660ff1;
+    letter-spacing: -1.8px;
+}
+
+/* Дополнительный текст/абзацы */
+.screen-doctors p {
+    color: #1b1376;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -1px;
+    line-height: 30px;
+
+    position: relative;
+    /* Вместо жёсткой ширины 525px → max-width */
+    max-width: 525px;
+    width: 100%;
+}
+
+/* Если нужно, чтобы отдельный блок занимал max 50% экрана:
+   можно сделать так, а не жёсткий width: 50vw */
+.screen-doctors .text-wrapper-3 {
+    max-width: 50vw;
+    text-align: justify;
+}
+
+/* Кнопка «Подробнее о врачах» */
+.screen-doctors .button-all {
+    width: 383px;
+    height: 64px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #31E3B0 0%, #359BFA 100%);
+
+    color: #FFF;
+    font-size: 24px;
+    font-weight: normal;
+    flex-shrink: 0;
+
+    transition: all 0.3s ease; /* Плавная анимация */
+    cursor: pointer;
+}
+
+.screen-doctors .button-all:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+}
+
+.screen-doctors .button-all:active {
+    background: linear-gradient(90deg, #2BC69D 0%, #2D8CE0 100%);
+    transform: scale(0.97);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.09);
+}
+
+/* Контейнер для картинки */
+.screen-doctors .div-wrapper {
+    display: flex;
+    justify-content: center;
+
+    /* Картинка абсолютно позиционировалась внизу справа,
+       но из-за этого текст мог «налезать».
+       Если хотите оставить, пусть остается: */
+    position: absolute;
+    bottom: 0;
+    right: 10vw;
+}
+
+/* Изображение врача */
+.screen-doctors .div-wrapper .doctor-image {
+    width: 500px;
+    z-index: -1;
+}
+
+
+/* ================== MEDIA QUERIES ================== */
+
+/* ~~~~~ Планшеты (от 1250px до 800px) ~~~~~ */
+@media (max-width: 1250px) and (min-width: 800px) {
+    .screen-doctors {
+        padding: 4vh 6vw;
+    }
+
+    .green-circle {
+        width: 280px;
+        height: 280px;
+    }
+
+    .screen-doctors .div-wrapper .doctor-image {
+        width: 360px;
+    }
+
+    .screen-doctors .button-all {
+        width: 250px;
+        height: 64px;
+        font-size: 20px;
+    }
+}
+
+/* ~~~~~ Телефоны (до 800px) ~~~~~ */
+@media (max-width: 800px) {
+    .green-circle {
+        width: 220px;
+        height: 220px;
+        right: 10vw;
+        bottom: 8vw;
+    }
+
+    .screen-doctors {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        /* не задаём фикс. высоту */
+        min-height: auto;
+        padding: 40px 40px 0 40px;
+        overflow-x: hidden;
+    }
+
+    .screen-doctors .frame {
+        gap: 52px;
+        max-width: 100%;
+    }
+
+    /* На мобильном разрешаем перенос строк в заголовке */
+    .screen-doctors .doctor-main-text {
+        color: transparent; /* Если нужен градиент через background-clip */
+        font-size: 40px;
+        line-height: 60px;
+        white-space: normal; /* перенос строк */
+        width: 100%;
+    }
+
+    .texts .text-wrapper-3 {
+        color: #1b1376;
+        text-align: justify;
+        width: 100%;
+        min-width: calc(100vw - 80px);
+    }
+
+    .screen-doctors .button-container {
+        width: 100%;
+    }
+
+    .screen-doctors .button-all {
+        width: fit-content; /* под контент */
+        height: 52px;
+        padding: 0.5vh 20vw;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    /* Картинку убираем из абсолютного позиционирования,
+       чтобы она шла «в потоке» ниже текста */
+    .screen-doctors .div-wrapper {
+        position: relative;
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 16px; /* небольшой отступ при желании */
+    }
+
+    .screen-doctors .div-wrapper .doctor-image {
+        width: 252px;
+    }
+}
+
+/* ~~~~~ Большие экраны (4K и выше) ~~~~~ */
+@media screen and (min-width: 1920px) {
+    .screen-doctors {
+        padding: 32px 16vw;
+    }
+
+    .screen-doctors p {
+        font-size: 26px;
+    }
+
+    .screen-doctors .div-wrapper .doctor-image {
+        width: 600px;
+        margin-right: 10vw;
+    }
+
+    .green-circle {
+        right: 20vw;
+        bottom: 8vw;
+    }
+}

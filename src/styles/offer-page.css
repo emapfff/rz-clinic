@@ -1,0 +1,153 @@
+.offers-intro-screen {
+    display: flex;
+    padding: 64px 120px 0px 120px;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.offers-intro-screen .textframe {
+    color: #660ff1;
+    font-size: 60px;
+    font-weight: bold;
+    letter-spacing: -5.0px;
+    line-height: 90px;
+    position: relative;
+    white-space: nowrap;
+    width: fit-content;
+}
+
+.offers-intro-screen .main-texts2 {
+    color: #12CA97;
+}
+
+.offers-intro-screen .secondary {
+    width: 525px;
+    color: #1b1376;
+    text-align: justify;
+    font-size: 20px;
+    font-style: normal;
+}
+
+/* Десктоп: два столбца, первый выровнен по start, второй по end */
+.all-offers-wrapper {
+    padding: 64px 120px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    position: relative;
+    height: fit-content;
+    /* Убираем общее выравнивание */
+}
+
+/* Первый столбец (нечетные элементы) */
+.all-offers-wrapper > :nth-child(2n-1) {
+    justify-self: start;
+}
+
+/* Второй столбец (четные элементы) */
+.all-offers-wrapper > :nth-child(2n) {
+    justify-self: end;
+}
+
+/* Для экранов от 800px до 1250px */
+@media (max-width: 1250px) and (min-width: 800px) {
+    .all-offers-wrapper {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    /* Первый столбец (нечетные элементы) */
+    .all-offers-wrapper > :nth-child(2n-1) {
+        justify-self: center;
+    }
+
+    /* Второй столбец (четные элементы) */
+    .all-offers-wrapper > :nth-child(2n) {
+        justify-self: center;
+    }
+
+
+    .offers-intro-screen {
+        padding: 8vh 6vw 0 6vw;
+        gap: 32px;
+    }
+
+    .offers-intro-screen .secondary {
+        text-align: justify;
+    }
+}
+
+/* Для экранов меньше 945 */
+@media (max-width: 945px) {
+    .offers-intro-screen {
+        display: flex;
+        flex-direction: column;
+        padding: 6vw 4vh 0vw 4vh;
+        width: 100%;
+        height: fit-content;
+        align-items: flex-start;
+    }
+
+    .offers-intro-screen .textframe {
+        align-content: flex-start;
+        font-size: 52px;
+        letter-spacing: -1.0px;
+    }
+
+    .offers-intro-screen .secondary {
+        width: 100%;
+        text-align: justify;
+    }
+
+    .all-offers-wrapper {
+        grid-template-columns: 1fr;
+        justify-items: center; /* Центрируем карточки внутри сетки */
+        margin: 0 auto;
+        padding: 4vh 6vw;
+    }
+
+    /* Все карточки по центру */
+    .all-offers-wrapper > * {
+        justify-self: center;
+    }
+
+    /* Первый столбец (нечетные элементы) */
+    .all-offers-wrapper > :nth-child(2n-1) {
+        justify-self: center;
+    }
+
+    /* Второй столбец (четные элементы) */
+    .all-offers-wrapper > :nth-child(2n) {
+        justify-self: center;
+    }
+}
+
+/* Для очень больших экранов */
+@media screen and (min-width: 1500px) {
+    .all-offers-wrapper {
+        padding: 4vh 16vw;
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+    }
+
+    .offers-intro-screen {
+        padding: 4vh 16vw 0vh 16vw;
+        height: fit-content;
+    }
+}
+
+/* Для очень больших экранов */
+@media screen and (min-width: 2200px) {
+    .all-offers-wrapper {
+        padding: 4vh 16vw;
+        grid-template-columns: repeat(3, 1fr);
+        justify-items: center;
+    }
+
+    .all-offers-wrapper > :nth-child(2n-1),
+    .all-offers-wrapper > :nth-child(2n) {
+        justify-self: center;
+    }
+}
+

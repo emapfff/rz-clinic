@@ -1,0 +1,134 @@
+/* Контейнер для карточки с эффектом волн */
+.doctor-card {
+    width: 484px;
+    min-height: 593px;
+    perspective: 1000px;
+    position: relative; /* необходимо для позиционирования внутренних элементов */
+    overflow: visible;
+    cursor: pointer;
+}
+
+/* Дополнительный элемент для анимации границы */
+.animated-border {
+    position: absolute;
+    top: -4px;    /* смещение для учета толщины границы */
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 25px; /* чтобы совпадало с .card-inner */
+    background: linear-gradient(45deg, #c6a7f1, #12CA97, #c6a7f1, #c6a7f1);
+    background-size: 400%;
+    animation: borderShimmer 5s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Ключевые кадры анимации для переливающейся границы */
+@keyframes borderShimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 400% 50%;
+    }
+}
+
+/* Внутренний блок карточки */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    border-radius: 25px;
+    box-shadow: 0px 0px 15px 0px rgba(150, 150, 150, 0.25);
+    z-index: 2; /* чтобы контент был поверх animated-border */
+}
+
+.card-inner.flipped {
+    transform: rotateY(180deg);
+}
+
+/* Эффект hover для устройств с поддержкой hover */
+@media (hover: hover) {
+    .doctor-card:hover .card-inner {
+        transform: rotateY(180deg);
+    }
+}
+
+/* Стили для обеих сторон карточки */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 40px 20px;
+    backface-visibility: hidden;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Лицевая сторона */
+.card-front {
+    background: white;
+}
+
+.card-front .img-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.card-front img {
+    width: 280px;
+    max-width: 100%;
+    border-radius: 15px;
+}
+
+.card-front p {
+    font-size: 24px;
+    color: #660ff1;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+}
+
+.card-front span {
+    font-size: 16px;
+    color: #1b1376;
+    margin-top: 8px;
+}
+
+/* Обратная сторона */
+.card-back {
+    background: #12CA97;
+    color: #fff;
+    transform: rotateY(180deg);
+    text-align: left;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card-back span {
+    font-size: 20px;
+    margin-top: 8px;
+    display: block;
+}
+
+@media (max-width: 800px) {
+    .doctor-card {
+        width: 85vw;
+        height: 300px;
+    }
+
+    .card-front img {
+        width: 400px;
+        max-width: 100%;
+        border-radius: 15px;
+    }
+}
