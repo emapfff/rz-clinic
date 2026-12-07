@@ -37,3 +37,4 @@ src/
 
 # Локальные настройки помощника
 .claude/
+.playwright-mcp/

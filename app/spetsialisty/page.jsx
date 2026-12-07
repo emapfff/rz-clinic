@@ -57,7 +57,7 @@ export default function SpecialistsPage() {
       <Breadcrumb items={[{ label: 'Специалисты', href: '/spetsialisty' }]} />
       <div className="bg-ink py-12">
         <div className="container">
-          <h1 className="font-display font-extrabold text-dark mb-3" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>Специалисты</h1>
+          <h1 className="font-display font-extrabold text-dark mb-3" style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>Специалисты</h1>
           <div className="gold-bar" />
           <p className="text-sm text-dark/60 max-w-xl mt-2">
             Наша команда — это врачи высшей категории с многолетним опытом. В команде — терапевты, хирург-имплантолог, ортопед и ортодонт.

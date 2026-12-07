@@ -105,7 +105,7 @@ export default function AppointmentSection() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-display font-semibold uppercase tracking-wider text-dark/55 mb-1.5">
+                  <label className="block text-xs font-display font-semibold uppercase tracking-wider text-dark/55 mb-1.5">
                     Имя *
                   </label>
                   <input value={form.name} onChange={(e) => set('name')(e.target.value)}
@@ -113,7 +113,7 @@ export default function AppointmentSection() {
                     className="input-field" />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-display font-semibold uppercase tracking-wider text-dark/55 mb-1.5">
+                  <label className="block text-xs font-display font-semibold uppercase tracking-wider text-dark/55 mb-1.5">
                     Телефон *
                   </label>
                   <input value={form.phone}
@@ -122,14 +122,14 @@ export default function AppointmentSection() {
                     className="input-field" />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-display font-semibold uppercase tracking-wider text-dark/55 mb-1.5">
+                  <label className="block text-xs font-display font-semibold uppercase tracking-wider text-dark/55 mb-1.5">
                     Причина обращения
                   </label>
                   <textarea value={form.reason} onChange={(e) => set('reason')(e.target.value)}
                     placeholder="Опишите причину обращения или выберите услугу"
                     rows={3} className="input-field resize-none" />
                 </div>
-                <label className="flex gap-2.5 items-start text-[12px] text-dark/55 cursor-pointer">
+                <label className="flex gap-2.5 items-start text-xs text-dark/55 cursor-pointer">
                   <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
                     className="mt-0.5 accent-[#5f6d75]" />
                   <span>Я согласен(а) на обработку{' '}

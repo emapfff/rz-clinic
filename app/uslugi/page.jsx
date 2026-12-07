@@ -14,7 +14,7 @@ export default function ServicesPage() {
       <Breadcrumb items={[{ label: 'Услуги', href: '/uslugi' }]} />
       <div className="bg-ink py-12">
         <div className="container">
-          <h1 className="font-display font-extrabold text-dark mb-3" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>Услуги</h1>
+          <h1 className="font-display font-extrabold text-dark mb-3" style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>Услуги</h1>
           <div className="gold-bar" />
           <p className="text-sm text-dark/60 max-w-xl mt-2">
             Полный спектр стоматологических услуг для всей семьи. Современное оборудование, опытные специалисты, комфортная атмосфера.

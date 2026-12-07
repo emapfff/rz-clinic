@@ -51,7 +51,7 @@ export default async function ReviewsPage() {
         <div className="container flex items-end gap-6 flex-wrap">
           <div>
             <h1 className="font-display font-extrabold text-dark mb-3"
-              style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>
+              style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>
               Отзывы
             </h1>
             <div className="gold-bar" />
@@ -85,7 +85,7 @@ export default async function ReviewsPage() {
                   </div>
                   {r.url && (
                     <a href={r.url} target="_blank" rel="noreferrer"
-                      className="flex-shrink-0 text-[10px] text-gold/50 hover:text-gold transition-colors flex items-center gap-1">
+                      className="flex-shrink-0 text-xs text-gold/50 hover:text-gold transition-colors flex items-center gap-1">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/>
                       </svg>

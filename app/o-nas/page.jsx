@@ -15,7 +15,7 @@ export default function AboutPage() {
       <Breadcrumb items={[{ label: 'О нас', href: '/o-nas' }]} />
       <div className="bg-ink py-12">
         <div className="container">
-          <h1 className="font-display font-extrabold text-dark mb-3" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>О нас</h1>
+          <h1 className="font-display font-extrabold text-dark mb-3" style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>О нас</h1>
           <div className="gold-bar" />
         </div>
       </div>

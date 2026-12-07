@@ -15,7 +15,7 @@ export default function PricesPage() {
       <Breadcrumb items={[{ label: 'Цены', href: '/tseny' }]} />
       <div className="bg-ink py-12">
         <div className="container">
-          <h1 className="font-display font-extrabold text-dark mb-3" style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>Цены</h1>
+          <h1 className="font-display font-extrabold text-dark mb-3" style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>Цены</h1>
           <div className="gold-bar" />
           <p className="text-sm text-dark/60 max-w-xl mt-2">
             Актуальный прайс-лист клиники. Точную стоимость лечения уточняйте на консультации.

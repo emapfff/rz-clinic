@@ -34,7 +34,7 @@ function TeamPhoto() {
         {[['13', 'специалистов'], [`${patientStat.prefix} ${patientStat.value.toLocaleString('ru-RU')}`, patientStat.label]].map(([n, l]) => (
           <div key={l} className="bg-ink-2 py-3 text-center">
             <div className="font-display font-extrabold text-gold text-lg sm:text-xl">{n}</div>
-            <div className="text-[9px] sm:text-[11px] text-dark/50 mt-0.5 leading-tight px-1">{l}</div>
+            <div className="text-xs sm:text-xs text-dark/50 mt-0.5 leading-tight px-1">{l}</div>
           </div>
         ))}
       </div>

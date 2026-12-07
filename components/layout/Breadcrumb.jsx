@@ -4,7 +4,7 @@ export default function Breadcrumb({ items = [] }) {
   return (
     <div className="bg-ink-4 border-b border-ink-6">
       <div className="container py-2.5">
-        <ol className="flex items-center flex-wrap gap-1.5 text-[12px] text-dark/35 font-sans">
+        <ol className="flex items-center flex-wrap gap-1.5 text-xs text-dark/35 font-sans">
           <li>
             <Link href="/" className="text-gold/70 hover:text-gold transition-colors">Главная</Link>
           </li>

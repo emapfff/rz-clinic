@@ -49,11 +49,11 @@ export default function Header() {
               </a>
             ))}
             <button onClick={openAsk}
-              className="hidden sm:block px-3 py-1 text-[11px] border border-dark/20 text-dark/60 font-display font-semibold tracking-wide rounded hover:border-gold hover:text-gold transition-all duration-150">
+              className="hidden sm:block px-3 py-1 text-xs border border-dark/20 text-dark/60 font-display font-semibold tracking-wide rounded hover:border-gold hover:text-gold transition-all duration-150">
               Задать вопрос
             </button>
             <button onClick={openBook}
-              className="px-3 py-1 text-[11px] bg-gold text-white font-display font-semibold tracking-wide rounded hover:bg-gold-dark transition-colors">
+              className="px-3 py-1 text-xs bg-gold text-white font-display font-semibold tracking-wide rounded hover:bg-gold-dark transition-colors">
               Записаться
             </button>
           </div>
@@ -65,12 +65,12 @@ export default function Header() {
         <div className="container flex items-center justify-between h-[62px]">
 
           <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <div className="relative h-[42px] w-[38px] shrink-0 sm:h-[46px] sm:w-[42px]">
+            <div className="relative h-[44px] w-[40px] shrink-0 sm:h-[50px] sm:w-[46px]">
               <Image src="/logo-rz.png" alt="" fill sizes="42px" className="object-contain object-left" />
             </div>
             <div className="font-display leading-tight text-dark">
-              <div className="text-[11px] font-semibold tracking-[0.08em] sm:text-[15px]">СТОМАТОЛОГИЯ</div>
-              <div className="mt-1 text-[11px] font-bold tracking-wide sm:text-[15px]">РАМАЗАНОВОЙ ЗУЛЬФИИ</div>
+              <div className="text-xs font-semibold tracking-[0.04em] sm:text-base">СТОМАТОЛОГИЯ</div>
+              <div className="mt-0.5 text-xs font-bold tracking-[0.02em] sm:text-base">РАМАЗАНОВОЙ ЗУЛЬФИИ</div>
             </div>
           </Link>
 
@@ -99,7 +99,7 @@ export default function Header() {
             <div key={item.href}>
               <div className="flex items-center justify-between">
                 <Link href={item.href} onClick={() => setMenuOpen(false)}
-                  className="block py-2.5 border-b border-ink-6 font-display font-semibold text-[13px] text-gold uppercase tracking-wide flex-1">
+                  className="block py-2.5 border-b border-ink-6 font-display font-semibold text-sm text-gold uppercase tracking-wide flex-1">
                   {item.label}
                 </Link>
                 {item.sub && (
@@ -112,7 +112,7 @@ export default function Header() {
               </div>
               {item.sub && mobileExp && item.sub.map((s) => (
                 <Link key={s.href} href={s.href} onClick={() => setMenuOpen(false)}
-                  className="block py-2 pl-4 border-b border-ink-6 text-[13px] text-dark/50 hover:text-gold transition-colors">
+                  className="block py-2 pl-4 border-b border-ink-6 text-sm text-dark/50 hover:text-gold transition-colors">
                   {s.label}
                 </Link>
               ))}
@@ -162,7 +162,7 @@ function NavItem({ item, active }) {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}>
       <Link href={item.href}
-        className={`flex items-center gap-1 px-3 h-[62px] font-display font-semibold text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-all duration-150
+        className={`flex items-center gap-1 px-2.5 h-[62px] font-display font-semibold text-xs uppercase tracking-normal whitespace-nowrap border-b-2 transition-all duration-150
           ${active
             ? 'text-gold border-gold'
             : 'text-dark/65 border-transparent hover:text-gold hover:border-gold/50'}`}>
@@ -178,7 +178,7 @@ function NavItem({ item, active }) {
           style={{ animation: 'fadeDown .18s ease both' }}>
           {item.sub.map((s) => (
             <Link key={s.href} href={s.href}
-              className="block px-5 py-2.5 text-[13px] text-dark/65 border-b border-ink-6 font-sans hover:text-gold hover:bg-gold/5 transition-colors">
+              className="block px-5 py-2.5 text-sm text-dark/65 border-b border-ink-6 font-sans hover:text-gold hover:bg-gold/5 transition-colors">
               {s.label}
             </Link>
           ))}

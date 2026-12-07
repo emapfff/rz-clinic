@@ -51,7 +51,7 @@ function Field({ label, value, onChange, placeholder, type = 'text', as = 'input
   };
   return (
     <div>
-      <label className="block text-[11px] font-display font-semibold uppercase tracking-wider text-dark/40 mb-1.5">{label}</label>
+      <label className="block text-xs font-display font-semibold uppercase tracking-wider text-dark/40 mb-1.5">{label}</label>
       {as === 'textarea'
         ? <textarea value={value} onChange={handleChange} placeholder={placeholder}
             onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
@@ -123,7 +123,7 @@ export function AskModal({ onClose }) {
           <Field label="Имя *"     value={f.name}     onChange={set('name')}     placeholder="Ваше имя" />
           <Field label="Телефон *" value={f.phone}    onChange={set('phone')}    placeholder="+7 (___) ___-__-__" type="tel" />
           <Field label="Вопрос *"  value={f.question} onChange={set('question')} placeholder="Введите ваш вопрос" as="textarea" />
-          <label className="flex gap-2.5 items-start text-[12px] text-dark/40 cursor-pointer">
+          <label className="flex gap-2.5 items-start text-xs text-dark/40 cursor-pointer">
             <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
               className="mt-0.5 accent-[#5f6d75]" />
             <span>Я согласен(а) на обработку{' '}
@@ -202,7 +202,7 @@ export function BookModal({ onClose }) {
           <Field label="Имя *"     value={f.name}  onChange={set('name')}  placeholder="Ваше имя" />
           <Field label="Телефон *" value={f.phone} onChange={set('phone')} placeholder="+7 (___) ___-__-__" type="tel" />
           <div>
-            <label className="block text-[11px] font-display font-semibold uppercase tracking-wider text-dark/40 mb-1.5">Специалист</label>
+            <label className="block text-xs font-display font-semibold uppercase tracking-wider text-dark/40 mb-1.5">Специалист</label>
             <select value={f.specialist} onChange={(e) => setF((prev) => ({ ...prev, specialist: e.target.value }))}
               className="input-field">
               <option value="">В клинику (по умолчанию)</option>
@@ -211,7 +211,7 @@ export function BookModal({ onClose }) {
           </div>
           <Field label="Причина обращения" value={f.reason} onChange={set('reason')}
             placeholder="Опишите причину обращения" as="textarea" />
-          <label className="flex gap-2.5 items-start text-[12px] text-dark/40 cursor-pointer">
+          <label className="flex gap-2.5 items-start text-xs text-dark/40 cursor-pointer">
             <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
               className="mt-0.5 accent-[#5f6d75]" />
             <span>Я согласен(а) на обработку{' '}

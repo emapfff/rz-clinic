@@ -35,13 +35,13 @@ function PortfolioCard({ item }) {
             <div className="relative w-1/2 overflow-hidden border-r border-white/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.before} alt="До" className="absolute inset-0 w-full h-full object-cover" />
-              <span className="absolute bottom-2 left-2 text-[11px] font-display font-bold
+              <span className="absolute bottom-2 left-2 text-xs font-display font-bold
                 bg-black/55 text-white/90 px-2 py-0.5 rounded tracking-widest">ДО</span>
             </div>
             <div className="relative w-1/2 overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.after} alt="После" className="absolute inset-0 w-full h-full object-cover" />
-              <span className="absolute bottom-2 right-2 text-[11px] font-display font-bold
+              <span className="absolute bottom-2 right-2 text-xs font-display font-bold
                 bg-gold/80 text-white px-2 py-0.5 rounded tracking-widest">ПОСЛЕ</span>
             </div>
             {/* Centre divider line */}
@@ -60,14 +60,14 @@ function PortfolioCard({ item }) {
 
       {/* Caption */}
       <div className="p-4">
-        <span className={`inline-block text-[10px] font-display font-semibold px-2 py-0.5 rounded border mb-2
+        <span className={`inline-block text-xs font-display font-semibold px-2 py-0.5 rounded border mb-2
           ${CAT_COLORS[item.category] || 'text-gold/70 bg-gold/10 border-gold/20'}`}>
           {item.category}
         </span>
         <h3 className="font-display font-semibold text-sm text-dark/80 leading-snug group-hover:text-gold transition-colors">
           {item.title}
         </h3>
-        <div className="mt-2 flex items-center gap-1 text-[11px] text-dark/35 group-hover:text-gold/60 transition-colors">
+        <div className="mt-2 flex items-center gap-1 text-xs text-dark/35 group-hover:text-gold/60 transition-colors">
           <span>Смотреть подробнее</span>
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <polyline points="9,18 15,12 9,6"/>
@@ -86,7 +86,7 @@ export default function PortfolioPage() {
       <div className="bg-ink py-12">
         <div className="container">
           <h1 className="font-display font-extrabold text-dark mb-3"
-            style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}>Портфолио</h1>
+            style={{ fontSize: 'clamp(32px, 4vw, 48px)' }}>Портфолио</h1>
           <div className="gold-bar" />
           <p className="text-sm text-dark/60 max-w-xl mt-2">
             Реальные результаты лечения наших пациентов.

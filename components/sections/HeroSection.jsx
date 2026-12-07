@@ -117,13 +117,13 @@ export default function HeroSection() {
         <div className="max-w-xl pt-44 pb-14 md:py-16">
           <h2 key={cur}
             className="font-display font-extrabold text-white leading-tight mb-3 sm:mb-4"
-            style={{ fontSize: 'clamp(26px, 4.2vw, 56px)', animation: 'modalIn .5s ease both' }}>
+            style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', animation: 'modalIn .5s ease both' }}>
             {nbsp(slide.title)}
           </h2>
           <ul key={`pts-${cur}`} className="space-y-1.5 mb-6 sm:mb-8"
             style={{ animation: 'modalIn .65s ease both' }}>
             {slide.points.map((p) => (
-              <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed sm:text-[15px] text-white/85">
+              <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed sm:text-base text-white/85">
                 <span className="text-gold flex-shrink-0">✓</span>
                 <span className="min-w-0">{nbsp(p)}</span>
               </li>
@@ -134,7 +134,7 @@ export default function HeroSection() {
             <button onClick={openBook} className="btn-outline text-xs sm:text-sm px-5 sm:px-7 py-3 sm:py-3.5">Записаться на приём</button>
           </div>
           {/* Предупреждение для медицинских услуг с ценами (ст. 24 ФЗ «О рекламе») */}
-          <p className="mt-4 text-[10px] sm:text-[11px] text-white/35 uppercase tracking-wider">
+          <p className="mt-4 text-xs sm:text-xs text-white/35 uppercase tracking-wider">
             Имеются противопоказания. Необходима консультация специалиста
           </p>
         </div>

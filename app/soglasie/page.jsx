@@ -28,7 +28,7 @@ function NumList({ items }) {
     <ol className="space-y-2">
       {items.map((text, i) => (
         <li key={i} className="flex items-start gap-3">
-          <span className="flex-shrink-0 w-5 h-5 rounded-full bg-gold/15 border border-gold/30 text-gold text-[10px] font-bold flex items-center justify-center leading-none mt-0.5">
+          <span className="flex-shrink-0 w-5 h-5 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-bold flex items-center justify-center leading-none mt-0.5">
             {i + 1}
           </span>
           <span className="text-justify">{text}</span>
@@ -55,7 +55,7 @@ export default function SoglasiyePage() {
           <span className="section-label">Персональные данные</span>
           <h1
             className="font-display font-extrabold text-dark mt-1"
-            style={{ fontSize: 'clamp(22px, 3vw, 36px)' }}
+            style={{ fontSize: 'clamp(28px, 3vw, 36px)' }}
           >
             Согласие на обработку персональных данных
           </h1>

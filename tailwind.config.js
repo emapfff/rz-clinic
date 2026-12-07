@@ -41,6 +41,18 @@ module.exports = {
         sans:    ['"Open Sans"', 'sans-serif'],
         display: ['Montserrat', 'sans-serif'],
       },
+      // Минимум 14 px для подписей, 16 px для основного текста.
+      // Единая шкала действует во всех разделах и формах.
+      fontSize: {
+        xs: ['0.875rem', { lineHeight: '1.45' }],
+        sm: ['1rem', { lineHeight: '1.6' }],
+        base: ['1.125rem', { lineHeight: '1.6' }],
+        lg: ['1.25rem', { lineHeight: '1.45' }],
+        xl: ['1.5rem', { lineHeight: '1.35' }],
+        '2xl': ['1.875rem', { lineHeight: '1.25' }],
+        '3xl': ['2.25rem', { lineHeight: '1.2' }],
+        '4xl': ['2.75rem', { lineHeight: '1.15' }],
+      },
       maxWidth: {
         container: '1280px',
       },

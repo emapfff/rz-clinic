@@ -10,7 +10,7 @@ function ReviewCard({ review }) {
       <div className="flex justify-between items-start mb-3">
         <div>
           <div className="font-display font-bold text-dark text-sm">{review.name}</div>
-          <div className="text-[11px] text-dark/50 mt-0.5">{review.date}</div>
+          <div className="text-xs text-dark/50 mt-0.5">{review.date}</div>
         </div>
         <div className="flex gap-0.5">
           {[1,2,3,4,5].map((s) => (
@@ -58,7 +58,7 @@ export default function ReviewsSection() {
         </div>
 
         {/* Swipe hint — mobile only */}
-        <p className="sm:hidden text-[11px] text-dark/35 mb-3 flex items-center gap-1.5">
+        <p className="sm:hidden text-xs text-dark/35 mb-3 flex items-center gap-1.5">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           Листайте вправо
         </p>

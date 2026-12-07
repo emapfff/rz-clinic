@@ -38,7 +38,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <div className="font-display font-bold text-[11px] text-gold uppercase tracking-widest mb-5">Навигация</div>
+            <div className="font-display font-bold text-xs text-gold uppercase tracking-widest mb-5">Навигация</div>
             <div className="space-y-2">
               {FOOTER_LINKS.map((l) => (
                 <Link key={l.href} href={l.href}
@@ -51,14 +51,14 @@ export default function Footer() {
 
           {/* Contacts */}
           <div>
-            <div className="font-display font-bold text-[11px] text-gold uppercase tracking-widest mb-5">Контакты</div>
+            <div className="font-display font-bold text-xs text-gold uppercase tracking-widest mb-5">Контакты</div>
             <div className="space-y-3 text-sm text-dark/55 mb-6">
               <div>
-                <span className="block text-gold/60 text-[11px] uppercase tracking-wider font-display font-semibold mb-0.5">E-mail</span>
+                <span className="block text-gold/60 text-xs uppercase tracking-wider font-display font-semibold mb-0.5">E-mail</span>
                 <a href={`mailto:${SITE.email}`} className="hover:text-gold transition-colors">{SITE.email}</a>
               </div>
               <div>
-                <span className="block text-gold/60 text-[11px] uppercase tracking-wider font-display font-semibold mb-0.5">WhatsApp</span>
+                <span className="block text-gold/60 text-xs uppercase tracking-wider font-display font-semibold mb-0.5">WhatsApp</span>
                 <a href={SITE.whatsapp} target="_blank" rel="noreferrer"
                   className="inline-flex items-center gap-2 text-[#25d366] hover:underline">
                   <svg width="14" height="14" viewBox="0 0 32 32" fill="#25d366">
@@ -68,7 +68,7 @@ export default function Footer() {
                 </a>
               </div>
               <div>
-                <span className="block text-gold/60 text-[11px] uppercase tracking-wider font-display font-semibold mb-0.5">Instagram*</span>
+                <span className="block text-gold/60 text-xs uppercase tracking-wider font-display font-semibold mb-0.5">Instagram*</span>
                 <a href={SITE.instagram} target="_blank" rel="noreferrer"
                   className="inline-flex items-center gap-2 text-pink-400 hover:underline">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f472b6" strokeWidth="2">
@@ -80,14 +80,14 @@ export default function Footer() {
               </div>
             </div>
             <div className="space-y-1">
-              <Link href="/o-nas/dokumenty" className="block text-[12px] text-dark/50 hover:text-gold/70 transition-colors">Документы</Link>
-              <Link href="/politika" className="block text-[12px] text-dark/50 hover:text-gold/70 transition-colors">Политика конфиденциальности</Link>
+              <Link href="/o-nas/dokumenty" className="block text-xs text-dark/50 hover:text-gold/70 transition-colors">Документы</Link>
+              <Link href="/politika" className="block text-xs text-dark/50 hover:text-gold/70 transition-colors">Политика конфиденциальности</Link>
             </div>
           </div>
         </div>
 
         {/* Disclaimer */}
-        <div className="pt-3 pb-1 text-[10px] text-dark/25 leading-relaxed">
+        <div className="pt-3 pb-1 text-xs text-dark/25 leading-relaxed">
           * Instagram признан экстремистской организацией и запрещён на территории Российской Федерации.
         </div>
 

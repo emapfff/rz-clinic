@@ -58,7 +58,7 @@ export default function PolitikaPage() {
           <span className="section-label">Документы</span>
           <h1
             className="font-display font-extrabold text-dark mt-1"
-            style={{ fontSize: 'clamp(20px, 3vw, 34px)' }}
+            style={{ fontSize: 'clamp(28px, 3vw, 34px)' }}
           >
             Политика в отношении обработки персональных данных
           </h1>

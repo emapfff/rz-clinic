@@ -34,7 +34,7 @@ function SectionRenderer({ sections }) {
           return (
             <h2
               key={i}
-              className="font-display font-bold text-dark text-base border-l-2 border-gold pl-3 mt-7 first:mt-0"
+              className="font-display font-bold text-dark text-lg border-l-2 border-gold pl-3 mt-7 first:mt-0"
             >
               {section.text}
             </h2>
@@ -43,7 +43,7 @@ function SectionRenderer({ sections }) {
 
         if (section.type === 'paragraph') {
           return (
-            <p key={i} className="text-sm text-dark/65 leading-relaxed">
+            <p key={i} className="text-base text-dark/75 leading-relaxed">
               {section.text}
             </p>
           );
@@ -53,7 +53,7 @@ function SectionRenderer({ sections }) {
           return (
             <ul key={i} className="space-y-2">
               {section.items.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm text-dark/65">
+                <li key={idx} className="flex items-start gap-2.5 text-base text-dark/75">
                   <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gold mt-1.5" />
                   <span className="leading-relaxed">{item}</span>
                 </li>
@@ -83,7 +83,7 @@ export default function ServicePage({ params }) {
       <div className="bg-ink py-14">
         <div className="container">
           <div className="mb-4">
-            <h1 className="font-display font-extrabold text-dark" style={{ fontSize: 'clamp(26px, 3.5vw, 44px)' }}>
+            <h1 className="font-display font-extrabold text-dark" style={{ fontSize: 'clamp(32px, 3.5vw, 48px)' }}>
               {svc.title}
             </h1>
             <p className="text-gold/70 text-sm mt-1">{svc.short}</p>
@@ -102,19 +102,25 @@ export default function ServicePage({ params }) {
 
               {/* SVG illustration */}
               {svc.image && (
-                <div className="rounded-xl overflow-hidden border border-ink-6 bg-ink-2 shadow-sm">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={svc.image}
-                    alt={`Иллюстрация — ${svc.title}`}
-                    className="w-full h-auto block"
-                    loading="lazy"
-                  />
+                <div>
+                  <div className="rounded-xl overflow-hidden border border-ink-6 bg-ink-2 shadow-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={svc.image}
+                      alt={`Иллюстрация — ${svc.title}`}
+                      className="w-full h-auto block"
+                      loading="lazy"
+                    />
+                  </div>
+                  <a href={svc.image} target="_blank" rel="noopener noreferrer"
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold hover:text-gold-dark">
+                    Открыть схему крупнее ↗
+                  </a>
                 </div>
               )}
 
               {/* Lead paragraph */}
-              <p className="text-sm text-dark/75 leading-relaxed border-l-2 border-gold/50 pl-4 py-0.5 text-[0.9375rem]">
+              <p className="text-base text-dark/80 leading-relaxed border-l-2 border-gold/50 pl-4 py-0.5">
                 {svc.desc}
               </p>
 
@@ -141,7 +147,7 @@ export default function ServicePage({ params }) {
 
               {/* Other services */}
               <div className="bg-ink-2 border border-ink-6 rounded-lg p-5">
-                <div className="text-[11px] font-display font-semibold uppercase tracking-wider text-gold mb-3">Другие услуги</div>
+                <div className="text-xs font-display font-semibold uppercase tracking-wider text-gold mb-3">Другие услуги</div>
                 <div className="space-y-1">
                   {related.map((s) => (
                     <Link key={s.slug} href={`/uslugi/${s.slug}`}
@@ -154,7 +160,7 @@ export default function ServicePage({ params }) {
 
               {/* Contacts */}
               <div className="bg-ink-2 border border-ink-6 rounded-lg p-5 text-sm text-dark/60 space-y-2">
-                <div className="font-display font-semibold text-gold text-[11px] uppercase tracking-wider mb-2">Контакты</div>
+                <div className="font-display font-semibold text-gold text-xs uppercase tracking-wider mb-2">Контакты</div>
                 <div>📞 {SITE.phones[0]}</div>
                 <div>📍 {SITE.addresses[0]}</div>
                 <div>🕐 {SITE.hours}</div>

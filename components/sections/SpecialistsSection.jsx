@@ -43,11 +43,11 @@ function DoctorCard({ doctor }) {
               </div>
             )}
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-2/90 to-transparent" />
-            <div className="absolute top-3 right-3 bg-gold text-white text-[10px] font-display font-bold px-2 py-1 rounded shadow">
+            <div className="absolute top-3 right-3 bg-gold text-white text-xs font-display font-bold px-2 py-1 rounded shadow">
               {doctor.exp}
             </div>
             <div className="absolute bottom-2 left-0 right-0 flex justify-center">
-              <span className="text-dark/40 text-[10px] font-display tracking-widest uppercase flex items-center gap-1">
+              <span className="text-dark/40 text-xs font-display tracking-widest uppercase flex items-center gap-1">
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/>
                 </svg>
@@ -57,9 +57,9 @@ function DoctorCard({ doctor }) {
             </div>
           </div>
 
-          <div className="px-3 sm:px-4 py-3 sm:py-3.5">
-            <h3 className="font-display font-bold text-dark text-xs sm:text-sm leading-snug mb-1">{doctor.name}</h3>
-            <p className="text-[10px] sm:text-[11px] text-gold/80 font-display font-medium leading-tight">{doctor.title}</p>
+          <div className="px-4 py-4 min-h-[92px]">
+            <h3 className="font-display font-bold text-dark text-sm leading-snug mb-1">{doctor.name}</h3>
+            <p className="text-xs text-gold font-display font-medium leading-snug">{doctor.title}</p>
           </div>
         </div>
 
@@ -74,11 +74,11 @@ function DoctorCard({ doctor }) {
         >
           <div className="h-1 w-full bg-gradient-to-r from-transparent via-gold to-transparent rounded-t-xl" />
 
-          <div className="flex flex-col flex-1 p-3 sm:p-4 gap-2 sm:gap-3 overflow-y-auto">
+          <div className="flex flex-col flex-1 p-4 gap-3 overflow-y-auto">
             {/* Name */}
             <div className="border-b border-ink-6 pb-2 sm:pb-3">
-              <h3 className="font-display font-bold text-gold text-xs sm:text-sm leading-snug">{doctor.name}</h3>
-              <p className="text-[10px] sm:text-xs text-dark/65 mt-0.5 leading-tight">{doctor.title}</p>
+              <h3 className="font-display font-bold text-gold text-sm leading-snug">{doctor.name}</h3>
+              <p className="text-xs text-dark/70 mt-0.5 leading-snug">{doctor.title}</p>
             </div>
 
             {/* Education */}
@@ -87,9 +87,9 @@ function DoctorCard({ doctor }) {
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5f6d75" strokeWidth="2">
                   <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
                 </svg>
-                <span className="text-[10px] font-display font-bold text-gold uppercase tracking-wide">Образование</span>
+                <span className="text-xs font-display font-bold text-gold uppercase tracking-wide">Образование</span>
               </div>
-              <p className="text-[10px] sm:text-xs text-dark/75 leading-relaxed line-clamp-4 sm:line-clamp-5">{doctor.education}</p>
+              <p className="text-xs text-dark/80 leading-relaxed">{doctor.education}</p>
             </div>
 
             {/* Schedule */}
@@ -98,20 +98,20 @@ function DoctorCard({ doctor }) {
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5f6d75" strokeWidth="2">
                   <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
                 </svg>
-                <span className="text-[10px] font-display font-bold text-gold uppercase tracking-wide">График</span>
+                <span className="text-xs font-display font-bold text-gold uppercase tracking-wide">График</span>
               </div>
-              <p className="text-[10px] sm:text-xs text-dark/75 leading-snug">{doctor.time}</p>
+              <p className="text-xs text-dark/80 leading-snug">{doctor.time}</p>
             </div>
 
             {/* Stazh + CTA */}
             <div className="flex items-center justify-between pt-1">
               <div>
-                <p className="text-[9px] text-dark/40 uppercase tracking-wider font-display">Стаж</p>
+                <p className="text-xs text-dark/40 uppercase tracking-wider font-display">Стаж</p>
                 <p className="text-sm font-display font-extrabold text-gold">{doctor.exp}</p>
               </div>
               <button
                 onClick={(e) => { e.stopPropagation(); openBook(); }}
-                className="px-3 sm:px-4 py-2 bg-gold text-white font-display font-semibold text-[10px] sm:text-[11px] rounded tracking-wide hover:bg-gold-dark transition-colors"
+                className="px-3 sm:px-4 py-2 bg-gold text-white font-display font-semibold text-xs sm:text-xs rounded tracking-wide hover:bg-gold-dark transition-colors"
               >
                 Записаться
               </button>
@@ -180,13 +180,13 @@ export default function SpecialistsSection({ limit, carousel = false }) {
             className="flex gap-3 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4 -my-4"
             style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
             {list.map((s) => (
-              <div key={s.name} className="flex-shrink-0 w-[72vw] sm:w-[240px] lg:w-[264px] snap-start">
+              <div key={s.name} className="flex-shrink-0 w-[82vw] max-w-[340px] sm:w-[280px] lg:w-[300px] snap-start">
                 <DoctorCard doctor={s} />
               </div>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1000px] mx-auto">
             {list.map((s) => <DoctorCard key={s.name} doctor={s} />)}
           </div>
         )}

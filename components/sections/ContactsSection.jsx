@@ -20,7 +20,7 @@ export default function ContactsSection() {
             <ContactRow icon={InstagramIcon} label="Instagram*">
               <a href={SITE.instagram} target="_blank" rel="noreferrer"
                 className="text-sm text-pink-400 hover:underline">@rz_clinic30</a>
-              <p className="text-[10px] text-dark/30 mt-1 leading-relaxed max-w-xs">
+              <p className="text-xs text-dark/30 mt-1 leading-relaxed max-w-xs">
                 * Признан экстремистской организацией и запрещён на территории РФ.
               </p>
             </ContactRow>
@@ -65,7 +65,7 @@ function ContactRow({ icon: Icon, label, children }) {
         <Icon />
       </div>
       <div>
-        <div className="text-[11px] font-display font-semibold uppercase tracking-wider text-gold mb-1.5">{label}</div>
+        <div className="text-xs font-display font-semibold uppercase tracking-wider text-gold mb-1.5">{label}</div>
         <div className="space-y-0.5">{children}</div>
       </div>
     </div>

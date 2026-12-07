@@ -45,12 +45,12 @@ export default function PortfolioCasePage({ params }) {
       {/* Header */}
       <div className="bg-ink py-10 border-b border-ink-6">
         <div className="container">
-          <span className={`inline-block text-[11px] font-display font-semibold px-2.5 py-0.5 rounded border mb-3
+          <span className={`inline-block text-xs font-display font-semibold px-2.5 py-0.5 rounded border mb-3
             ${CAT_COLORS[item.category] || 'text-gold/70 bg-gold/10 border-gold/20'}`}>
             {item.category}
           </span>
           <h1 className="font-display font-extrabold text-dark mb-2"
-            style={{ fontSize: 'clamp(22px, 3.5vw, 40px)' }}>
+            style={{ fontSize: 'clamp(30px, 3.5vw, 40px)' }}>
             {item.title}
           </h1>
           {item.desc && (
@@ -79,7 +79,7 @@ export default function PortfolioCasePage({ params }) {
                 </svg>
               </div>
               <div>
-                <div className="text-[10px] text-dark/35 uppercase tracking-wider font-display">Предыдущий</div>
+                <div className="text-xs text-dark/35 uppercase tracking-wider font-display">Предыдущий</div>
                 <div className="text-sm text-dark/70 group-hover:text-gold transition-colors leading-snug line-clamp-1">
                   {prev.title}
                 </div>
@@ -96,7 +96,7 @@ export default function PortfolioCasePage({ params }) {
             <Link href={`/portfolio/${next.slug}`}
               className="flex items-center gap-3 group max-w-xs text-right">
               <div>
-                <div className="text-[10px] text-dark/35 uppercase tracking-wider font-display">Следующий</div>
+                <div className="text-xs text-dark/35 uppercase tracking-wider font-display">Следующий</div>
                 <div className="text-sm text-dark/70 group-hover:text-gold transition-colors leading-snug line-clamp-1">
                   {next.title}
                 </div>
@@ -133,7 +133,7 @@ export default function PortfolioCasePage({ params }) {
                         group-hover:scale-105 transition-transform duration-500" />
                   </div>
                   <div className="p-2.5 bg-ink-2">
-                    <div className="text-[11px] text-dark/60 font-display leading-snug line-clamp-2
+                    <div className="text-xs text-dark/60 font-display leading-snug line-clamp-2
                       group-hover:text-gold transition-colors">
                       {p.title}
                     </div>
