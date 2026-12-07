@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&family=Open+Sans:ital,wght@0,400..800;1,400..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Open Sans', system-ui, sans-serif;
+    font-weight: 500;
+    background: #f4f6f7;
+    color: #2b353a;
+    -webkit-font-smoothing: antialiased;
+  }
+  a  { text-decoration: none; color: inherit; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  img { max-width: 100%; display: block; }
+  ::selection { background: rgba(95,109,117,.3); color: #2b353a; }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: #e9edef; }
+::-webkit-scrollbar-thumb { background: #c2ccd0; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #5f6d75; }
+
+/* ── Reusable components ──────────────────────────────────────────────────── */
+@layer components {
+  .container {
+    @apply max-w-container mx-auto px-5;
+  }
+  .section-label {
+    @apply block font-display text-xs font-semibold tracking-[0.2em] uppercase text-gold mb-2;
+  }
+  .section-title {
+    @apply font-display font-bold text-2xl md:text-3xl lg:text-4xl text-dark leading-tight;
+  }
+  .gold-bar {
+    @apply w-12 h-0.5 bg-gold rounded-full my-4;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gold text-white font-display font-bold text-sm rounded tracking-wide transition-all duration-200 hover:bg-gold-dark hover:text-white;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-gold text-gold font-display font-bold text-sm rounded tracking-wide transition-all duration-200 hover:bg-gold hover:text-white hover:border-gold;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-dark text-white font-display font-bold text-sm rounded tracking-wide transition-all duration-200 hover:bg-gold hover:text-white hover:border-gold;
+  }
+  .input-field {
+    @apply w-full px-3 py-2.5 bg-white border border-ink-6 rounded text-sm text-dark placeholder-dark-5 outline-none transition-colors duration-200 focus:border-gold focus:ring-1 focus:ring-gold/20;
+  }
+}
+
+/* ── Preloader ────────────────────────────────────────────────────────────── */
+@keyframes preloaderFade {
+  0%   { opacity: 1; visibility: visible; pointer-events: auto; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+#preloader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #f4f6f7;
+  display: flex; align-items: center; justify-content: center;
+  animation: preloaderFade 0.4s ease 1.5s forwards;
+}
+#preloader-ring {
+  width: 44px; height: 44px;
+  border: 3px solid #c9d1d5;
+  border-top-color: #5f6d75;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Hero slider ─────────────────────────────────────────────────────────── */
+.hero-slide { transition: opacity .7s ease, transform .7s ease; }
+.hero-slide.active  { opacity: 1; transform: scale(1); }
+.hero-slide.leaving { opacity: 0; transform: scale(1.02); }

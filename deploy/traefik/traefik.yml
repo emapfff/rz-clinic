@@ -1,0 +1,68 @@
+# Статическая конфигурация Traefik.
+# Путь на сервере: /stack/traefik/traefik.yml
+#
+# «Статическая» означает, что изменения применяются только после
+# перезапуска контейнера (docker compose restart traefik).
+
+global:
+  checkNewVersion: true
+  sendAnonymousUsage: false
+
+# Панель управления выключена — в продакшене она не нужна и является
+# лишней точкой входа. Включать только временно, для отладки.
+api:
+  dashboard: false
+  insecure: false
+
+# Логи. level: INFO достаточно; если что-то не работает — временно DEBUG.
+log:
+  level: INFO
+
+accessLog:
+  filePath: /etc/traefik/access.log
+  bufferingSize: 100
+  filters:
+    # Пишем только ошибки, чтобы лог не разрастался от обычных запросов
+    statusCodes:
+      - "400-599"
+
+entryPoints:
+  web:
+    address: :80
+    # Весь HTTP-трафик уводим на HTTPS
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+
+  websecure:
+    address: :443
+    http:
+      tls:
+        certResolver: prod
+
+certificatesResolvers:
+  prod:
+    acme:
+      # ВАЖНО: на эту почту приходят предупреждения об истечении
+      # сертификата. Проверьте, что адрес рабочий и без опечаток.
+      email: company@techaas.ru
+      storage: /etc/traefik/acme.json
+      httpChallenge:
+        entryPoint: web
+
+providers:
+  docker:
+    # Traefik подхватывает только те контейнеры, у которых явно
+    # проставлена метка traefik.enable=true
+    exposedByDefault: false
+    network: letsencrypt
+
+  file:
+    # Отдельная папка, а не /etc/traefik — иначе Traefik попытается
+    # прочитать этот самый файл как динамический конфиг и будет
+    # сыпать ошибками в лог.
+    directory: /etc/traefik/dynamic
+    watch: true

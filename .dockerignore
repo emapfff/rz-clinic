@@ -1,0 +1,32 @@
+node_modules
+.next
+.git
+.gitignore
+
+# Секреты внутрь образа не попадают — они передаются при запуске
+.env
+.env.local
+.env.production
+.env*.local
+
+# Старая версия сайта на Vite, Next.js её не использует
+src
+
+# Служебное
+.DS_Store
+*.log
+.vscode
+.idea
+.claude
+README.md
+DEPLOY.md
+deploy
+ecosystem.config.js
+
+# Локальные настройки, архивы и резервные копии
+.env*
+!.env.example
+.theme-backup*
+*.tar.gz
+*.pem
+*.key

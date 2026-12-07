@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490">
+  <rect width="800" height="490" fill="#f5f0ea"/>
+  <rect width="800" height="3" fill="#d4a84b"/>
+
+  <text x="400" y="42" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#2a2318">Ортодонтическое лечение</text>
+  <line x1="278" y1="55" x2="522" y2="55" stroke="#d4a84b" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- gum -->
+  <rect x="100" y="205" width="600" height="34" rx="6" fill="#e8a898" opacity="0.45"/>
+  <rect x="100" y="205" width="600" height="9" rx="4" fill="#f0c0b0" opacity="0.35"/>
+
+  <!-- 6 teeth -->
+  <path d="M175,205 Q171,162 179,128 Q186,108 200,104 Q214,108 221,128 Q229,162 225,205Z" fill="#e8e2d6" stroke="#c4b09c" stroke-width="1.5"/>
+  <path d="M180,175 Q183,147 186,133 Q190,120 195,117Q192,122 189,136 Q186,154 184,178Z" fill="#fff" opacity="0.18"/>
+
+  <path d="M267,205 Q263,158 271,120 Q278,98 292,94 Q306,98 313,120 Q321,158 317,205Z" fill="#e8e2d6" stroke="#c4b09c" stroke-width="1.5"/>
+  <path d="M272,174 Q275,143 278,126 Q282,108 288,105Q285,111 282,126 Q279,146 277,177Z" fill="#fff" opacity="0.18"/>
+
+  <path d="M352,205 Q347,154 357,112 Q365,88 380,84 Q395,88 403,112 Q413,154 408,205Z" fill="#e8e2d6" stroke="#c4b09c" stroke-width="1.5"/>
+  <path d="M358,172 Q362,136 366,116 Q371,94 377,91Q373,97 369,117 Q366,140 363,175Z" fill="#fff" opacity="0.18"/>
+
+  <path d="M392,205 Q387,154 397,112 Q405,88 420,84 Q435,88 443,112 Q453,154 448,205Z" fill="#e8e2d6" stroke="#c4b09c" stroke-width="1.5"/>
+  <path d="M398,172 Q402,136 406,116 Q411,94 417,91Q413,97 409,117 Q406,140 403,175Z" fill="#fff" opacity="0.18"/>
+
+  <path d="M483,205 Q479,158 487,120 Q494,98 508,94 Q522,98 529,120 Q537,158 533,205Z" fill="#e8e2d6" stroke="#c4b09c" stroke-width="1.5"/>
+  <path d="M488,174 Q491,143 494,126 Q498,108 504,105Q501,111 498,126 Q495,146 493,177Z" fill="#fff" opacity="0.18"/>
+
+  <path d="M575,205 Q571,162 579,128 Q586,108 600,104 Q614,108 621,128 Q629,162 625,205Z" fill="#e8e2d6" stroke="#c4b09c" stroke-width="1.5"/>
+  <path d="M580,175 Q583,147 586,133 Q590,120 595,117Q592,122 589,136 Q586,154 584,178Z" fill="#fff" opacity="0.18"/>
+
+  <!-- Brackets -->
+  <g fill="#c8a84a" stroke="#a88828" stroke-width="0.8">
+    <rect x="190" y="148" width="20" height="13" rx="2"/>
+    <rect x="282" y="143" width="20" height="13" rx="2"/>
+    <rect x="370" y="138" width="20" height="13" rx="2"/>
+    <rect x="410" y="138" width="20" height="13" rx="2"/>
+    <rect x="498" y="143" width="20" height="13" rx="2"/>
+    <rect x="590" y="148" width="20" height="13" rx="2"/>
+  </g>
+  <!-- Bracket slots -->
+  <g stroke="#777" stroke-width="1.8" opacity="0.7">
+    <line x1="190" y1="154" x2="210" y2="154"/>
+    <line x1="282" y1="149" x2="302" y2="149"/>
+    <line x1="370" y1="144" x2="390" y2="144"/>
+    <line x1="410" y1="144" x2="430" y2="144"/>
+    <line x1="498" y1="149" x2="518" y2="149"/>
+    <line x1="590" y1="154" x2="610" y2="154"/>
+  </g>
+  <!-- Arch wire -->
+  <path d="M200,154 Q246,149 292,149 Q336,144 380,144 Q420,144 460,144 Q504,144 518,149 Q556,149 600,154"
+        stroke="#888" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+  <!-- 3 info cards — taller to fit bigger text -->
+  <rect x="100" y="262" width="175" height="200" rx="8" fill="#eae4da" stroke="#d4a84b" stroke-width="1"/>
+  <text x="187" y="290" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#d4a84b" font-weight="bold">Керамические</text>
+  <line x1="120" y1="302" x2="262" y2="302" stroke="#d4a84b" stroke-width="0.6" opacity="0.4"/>
+  <text x="187" y="324" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">Малозаметны,</text>
+  <text x="187" y="346" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">цвет эмали</text>
+  <text x="187" y="368" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">Pitts21 Clear</text>
+  <text x="187" y="446" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#d4a84b">от 140 000 ₽</text>
+
+  <rect x="312" y="262" width="175" height="200" rx="8" fill="#eae4da" stroke="#d4a84b" stroke-width="1"/>
+  <text x="399" y="290" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#d4a84b" font-weight="bold">Металлические</text>
+  <line x1="332" y1="302" x2="487" y2="302" stroke="#d4a84b" stroke-width="0.6" opacity="0.4"/>
+  <text x="399" y="324" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">Надёжны,</text>
+  <text x="399" y="346" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">наиболее доступны</text>
+  <text x="399" y="368" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">Н4 / Pitts21</text>
+  <text x="399" y="446" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#d4a84b">от 110 000 ₽</text>
+
+  <rect x="524" y="262" width="175" height="200" rx="8" fill="#eae4da" stroke="#d4a84b" stroke-width="1"/>
+  <text x="611" y="290" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#d4a84b" font-weight="bold">Элайнеры</text>
+  <line x1="544" y1="302" x2="699" y2="302" stroke="#d4a84b" stroke-width="0.6" opacity="0.4"/>
+  <text x="611" y="324" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">Съёмные,</text>
+  <text x="611" y="346" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">прозрачные каппы</text>
+  <text x="611" y="368" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#666">полный курс</text>
+  <text x="611" y="446" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#d4a84b">250 000 ₽</text>
+</svg>

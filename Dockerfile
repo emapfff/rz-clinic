@@ -1,30 +1,54 @@
-# --- Этап 1: Сборка приложения ---
-FROM node:20 AS builder
+# Многоступенчатая сборка: итоговый образ содержит только то,
+# что нужно для запуска — без исходников и dev-зависимостей.
 
-# Рабочая директория
+# ── 1. Зависимости ───────────────────────────────────────────────────────────
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# ── 2. Сборка ────────────────────────────────────────────────────────────────
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+
+# ВАЖНО: переменные с префиксом NEXT_PUBLIC_ подставляются в код на этапе
+# сборки, а не при запуске. Поэтому номер счётчика Метрики передаётся
+# сюда как build-аргумент (см. compose.yml).
+ARG NEXT_PUBLIC_YM_ID
+ENV NEXT_PUBLIC_YM_ID=$NEXT_PUBLIC_YM_ID
+
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
+
+# ── 3. Запуск ────────────────────────────────────────────────────────────────
+FROM node:20-alpine AS runner
 WORKDIR /app
 
-# Копируем только package.json и yarn.lock, чтобы закэшировать установку зависимостей
-COPY package.json yarn.lock ./
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 
-# Установка зависимостей
-RUN yarn install --frozen-lockfile
+# Работаем от непривилегированного пользователя, а не от root
+RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
 
-# Копируем весь код
-COPY rzclinic_landing .
+# Картинки, документы и прочая статика.
+#
+# chmod обязателен: rsync переносит права с машины разработчика как есть,
+# и файл с правами 600 окажется недоступен пользователю nextjs — сайт
+# ответит на него 400 Bad Request вместо картинки.
+# Флаг X в a+rX ставит бит выполнения только папкам, файлы не трогает.
+COPY --from=builder /app/public ./public
+RUN chmod -R a+rX ./public
 
-# Запускаем сборку (командой, прописанной в "scripts.build" package.json)
-RUN yarn build
+# Минимальный сервер, собранный в режиме standalone
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# --- Этап 2: Запуск (статическая раздача) ---
-# Вместо Node.js используем nginx:stable-alpine — легковесный образ с Nginx
-FROM nginx:stable-alpine as runner
+USER nextjs
 
-# Копируем собранные статические файлы из предыдущего этапа в стандартную директорию Nginx
-COPY --from=builder /app/build /usr/share/nginx/html
+EXPOSE 3000
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
 
-# Открываем 80-й порт (по умолчанию)
-EXPOSE 80
-
-# Стартуем Nginx, не завершая контейнер
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["node", "server.js"]

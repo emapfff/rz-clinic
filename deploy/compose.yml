@@ -1,0 +1,69 @@
+# Полный compose-файл для сервера.
+# Путь на сервере: /stack/compose.yml
+#
+# Запуск:      docker compose up -d
+# Логи:        docker compose logs -f
+# Пересборка:  docker compose up -d --build rz-clinic
+
+networks:
+  letsencrypt:
+    external: true
+
+services:
+  # ── Обратный прокси и выдача SSL-сертификатов ──────────────────────────────
+  traefik:
+    image: docker.io/traefik:latest
+    container_name: traefik
+    restart: unless-stopped
+    networks:
+      - letsencrypt
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - /stack/traefik:/etc/traefik
+      # Только на чтение — Traefik следит за появлением контейнеров,
+      # но управлять Docker ему не нужно
+      - /run/docker.sock:/var/run/docker.sock:ro
+
+  # ── Сайт клиники ───────────────────────────────────────────────────────────
+  rz-clinic:
+    build:
+      context: /stack/rz-clinic
+      args:
+        # Переменные NEXT_PUBLIC_* вшиваются в бандл при сборке,
+        # поэтому передаются именно сюда, а не в env_file.
+        # Значение берётся из /stack/.env
+        NEXT_PUBLIC_YM_ID: ${NEXT_PUBLIC_YM_ID:-}
+    container_name: rz-clinic
+    restart: unless-stopped
+    networks:
+      - letsencrypt
+
+    # Секреты только на этапе запуска — внутрь образа не попадают
+    env_file:
+      - /stack/rz-clinic/.env.production
+
+    labels:
+      - traefik.enable=true
+
+      - traefik.http.routers.rz-clinic.rule=Host(`rz-clinic.ru`) || Host(`www.rz-clinic.ru`)
+      - traefik.http.routers.rz-clinic.entrypoints=websecure
+      - traefik.http.routers.rz-clinic.tls=true
+      - traefik.http.routers.rz-clinic.tls.certresolver=prod
+      - traefik.http.routers.rz-clinic.middlewares=rz-clinic-www
+
+      - traefik.http.services.rz-clinic.loadbalancer.server.port=3000
+
+      # Склейка www → без www, чтобы поисковики не считали их
+      # разными сайтами и не делили позиции в выдаче
+      - traefik.http.middlewares.rz-clinic-www.redirectregex.regex=^https://www\.rz-clinic\.ru/(.*)
+      - traefik.http.middlewares.rz-clinic-www.redirectregex.replacement=https://rz-clinic.ru/$${1}
+      - traefik.http.middlewares.rz-clinic-www.redirectregex.permanent=true
+
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

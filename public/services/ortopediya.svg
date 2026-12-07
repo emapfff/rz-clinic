@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <rect width="800" height="480" fill="#f5f0ea"/>
+  <rect width="800" height="3" fill="#d4a84b"/>
+
+  <text x="400" y="42" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#2a2318">Ортопедическое протезирование</text>
+  <line x1="268" y1="55" x2="532" y2="55" stroke="#d4a84b" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- Bone (jaw) -->
+  <path d="M110,295 Q145,280 260,275 Q375,280 410,295 L420,420 Q260,432 100,420Z" fill="#d4c4a0" stroke="#bcaa88" stroke-width="1"/>
+  <path d="M130,292 Q165,280 260,277 Q355,280 390,292 L395,320 Q260,312 125,320Z" fill="#ddd0b0" opacity="0.5"/>
+
+  <!-- Gum -->
+  <path d="M125,238 Q165,222 260,218 Q355,222 395,238 L410,295 Q260,285 110,295Z" fill="#e8a898" stroke="#d09088" stroke-width="1"/>
+  <path d="M140,235 Q178,222 260,220 Q342,222 380,235 L385,258 Q260,250 135,258Z" fill="#f0c0b0" opacity="0.4"/>
+
+  <!-- Implant screw -->
+  <rect x="246" y="275" width="28" height="88" rx="5" fill="#b0b0bc" stroke="#8888a0" stroke-width="1.5"/>
+  <g stroke="#8888a0" stroke-width="1" opacity="0.5">
+    <line x1="246" y1="290" x2="274" y2="290"/>
+    <line x1="246" y1="302" x2="274" y2="302"/>
+    <line x1="246" y1="314" x2="274" y2="314"/>
+    <line x1="246" y1="326" x2="274" y2="326"/>
+    <line x1="246" y1="338" x2="274" y2="338"/>
+  </g>
+  <path d="M246,359 L260,370 L274,359Z" fill="#b0b0bc" stroke="#8888a0" stroke-width="1"/>
+
+  <!-- Abutment -->
+  <path d="M251,182 L248,277 L272,277 L269,182 Q265,173 260,171 Q255,173 251,182Z" fill="#c8a840" stroke="#a88820" stroke-width="1.5"/>
+  <path d="M252,184 L260,173 L268,184 L268,198 L260,204 L252,198Z" fill="#b89828" stroke="#a08018" stroke-width="1"/>
+
+  <!-- Crown -->
+  <path d="M232,105 Q227,140 235,177 Q242,194 260,198 Q278,194 285,177 Q293,140 288,105 Q278,82 260,79 Q242,82 232,105Z" fill="#e8e2d6" stroke="#c4b09c" stroke-width="1.8"/>
+  <path d="M237,108 Q233,140 240,174 Q246,188 260,192 Q274,188 280,174 Q287,140 283,108 Q274,86 260,83 Q246,86 237,108Z" fill="#ede8de"/>
+  <path d="M240,125 Q243,100 248,87 Q253,80 258,79 Q254,84 250,96 Q246,112 243,136Z" fill="#fff" opacity="0.22"/>
+
+  <!-- Crown label -->
+  <line x1="292" y1="138" x2="432" y2="108" stroke="#d4a84b" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <text x="438" y="108" font-family="Georgia,serif" font-size="17" fill="#d4a84b" font-weight="bold">Коронка</text>
+  <text x="438" y="130" font-family="sans-serif" font-size="14" fill="#666">диоксид циркония</text>
+  <text x="438" y="150" font-family="sans-serif" font-size="14" fill="#666">или металлокерамика</text>
+
+  <!-- Abutment label -->
+  <line x1="272" y1="228" x2="432" y2="208" stroke="#d4a84b" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <text x="438" y="208" font-family="Georgia,serif" font-size="17" fill="#d4a84b" font-weight="bold">Абатмент</text>
+  <text x="438" y="230" font-family="sans-serif" font-size="14" fill="#666">соединяет имплант</text>
+  <text x="438" y="250" font-family="sans-serif" font-size="14" fill="#666">с коронкой</text>
+
+  <!-- Implant label -->
+  <line x1="274" y1="312" x2="432" y2="295" stroke="#d4a84b" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <text x="438" y="295" font-family="Georgia,serif" font-size="17" fill="#d4a84b" font-weight="bold">Имплант</text>
+  <text x="438" y="317" font-family="sans-serif" font-size="14" fill="#666">титановый корень</text>
+  <text x="438" y="337" font-family="sans-serif" font-size="14" fill="#666">Dentium / Snucone</text>
+
+  <!-- Bone label -->
+  <line x1="405" y1="350" x2="432" y2="366" stroke="#d4a84b" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <text x="438" y="366" font-family="Georgia,serif" font-size="17" fill="#d4a84b" font-weight="bold">Костная ткань</text>
+  <text x="438" y="388" font-family="sans-serif" font-size="14" fill="#666">при нехватке —</text>
+  <text x="438" y="408" font-family="sans-serif" font-size="14" fill="#666">костная пластика</text>
+
+  <!-- bottom note -->
+  <line x1="100" y1="436" x2="420" y2="436" stroke="#d4a84b" stroke-width="0.8" opacity="0.3"/>
+  <text x="260" y="456" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#aaa" font-style="italic">Система «зуб под ключ»</text>
+</svg>

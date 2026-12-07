@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <rect width="800" height="460" fill="#f5f0ea"/>
+  <rect width="800" height="3" fill="#d4a84b"/>
+
+  <!-- Title -->
+  <text x="400" y="42" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="23" fill="#2a2318">Этапы хирургического лечения</text>
+  <line x1="265" y1="55" x2="535" y2="55" stroke="#d4a84b" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- ══ STAGE 1 — Удаление (cx=140) ══ -->
+  <circle cx="140" cy="76" r="18" fill="#d4a84b" opacity="0.15"/>
+  <text x="140" y="83" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#d4a84b" font-weight="bold">1</text>
+
+  <path d="M126,163 Q132,140 140,136 Q148,140 154,163 L151,116 Q144,101 140,99 Q136,101 129,116Z"
+        fill="none" stroke="#c8b0a0" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.50"/>
+  <path d="M68,178 Q102,165 140,162 Q178,165 212,178 L222,218 Q140,210 58,218Z" fill="#e8a898" stroke="#d09088" stroke-width="1"/>
+  <path d="M126,162 Q132,140 140,136 Q148,140 154,162 L157,218 Q140,223 123,218Z" fill="#f5ede6" stroke="#c8b0a0" stroke-width="1"/>
+  <path d="M58,218 Q90,206 140,203 Q190,206 222,218 L228,265 Q140,272 52,265Z" fill="#d4c4a0" stroke="#bcaa88" stroke-width="1"/>
+
+  <text x="140" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#d4a84b" font-weight="bold">Удаление</text>
+  <text x="140" y="310" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#888">простое и сложное,</text>
+  <text x="140" y="330" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#888">ретинированные зубы</text>
+
+  <!-- Arrow 1→2 -->
+  <path d="M242,213 L306,213" stroke="#d4a84b" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="306,207 322,213 306,219" fill="#d4a84b"/>
+
+  <!-- ══ STAGE 2 — Имплантация (cx=400) ══ -->
+  <circle cx="400" cy="76" r="18" fill="#d4a84b" opacity="0.15"/>
+  <text x="400" y="83" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#d4a84b" font-weight="bold">2</text>
+
+  <path d="M328,178 Q362,165 400,162 Q438,165 472,178 L482,218 Q400,210 318,218Z" fill="#e8a898" stroke="#d09088" stroke-width="1"/>
+  <path d="M318,218 Q350,206 400,203 Q450,206 482,218 L488,265 Q400,272 312,265Z" fill="#d4c4a0" stroke="#bcaa88" stroke-width="1"/>
+
+  <rect x="387" y="162" width="26" height="82" rx="4" fill="#b0b0bc" stroke="#8888a0" stroke-width="1.5"/>
+  <g stroke="#8888a0" stroke-width="1" opacity="0.5">
+    <line x1="387" y1="174" x2="413" y2="174"/>
+    <line x1="387" y1="185" x2="413" y2="185"/>
+    <line x1="387" y1="196" x2="413" y2="196"/>
+    <line x1="387" y1="207" x2="413" y2="207"/>
+    <line x1="387" y1="218" x2="413" y2="218"/>
+    <line x1="387" y1="229" x2="413" y2="229"/>
+  </g>
+  <path d="M387,240 L400,250 L413,240Z" fill="#b0b0bc" stroke="#8888a0" stroke-width="1"/>
+  <ellipse cx="400" cy="162" rx="16" ry="8" fill="#c8a840" stroke="#a88820" stroke-width="1.2"/>
+  <path d="M400,112 L400,150" stroke="#d4a84b" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="394,150 400,162 406,150" fill="#d4a84b"/>
+
+  <text x="400" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#d4a84b" font-weight="bold">Имплантация</text>
+  <text x="400" y="310" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#888">Dentium, Snucone,</text>
+  <text x="400" y="330" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#888">приживление 2–6 мес.</text>
+
+  <!-- Arrow 2→3 -->
+  <path d="M502,213 L566,213" stroke="#d4a84b" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <polygon points="566,207 582,213 566,219" fill="#d4a84b"/>
+
+  <!-- ══ STAGE 3 — Постоянная коронка (cx=660) ══ -->
+  <circle cx="660" cy="76" r="18" fill="#d4a84b" opacity="0.15"/>
+  <text x="660" y="83" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#d4a84b" font-weight="bold">3</text>
+
+  <path d="M588,178 Q622,165 660,162 Q698,165 732,178 L742,218 Q660,210 578,218Z" fill="#e8a898" stroke="#d09088" stroke-width="1"/>
+  <path d="M578,218 Q610,206 660,203 Q710,206 742,218 L748,265 Q660,272 572,265Z" fill="#d4c4a0" stroke="#bcaa88" stroke-width="1"/>
+
+  <rect x="647" y="210" width="26" height="56" rx="4" fill="#b0b0bc" stroke="#8888a0" stroke-width="1.5"/>
+  <g stroke="#8888a0" stroke-width="1" opacity="0.5">
+    <line x1="647" y1="221" x2="673" y2="221"/>
+    <line x1="647" y1="232" x2="673" y2="232"/>
+    <line x1="647" y1="243" x2="673" y2="243"/>
+    <line x1="647" y1="254" x2="673" y2="254"/>
+  </g>
+  <path d="M647,262 L660,272 L673,262Z" fill="#b0b0bc" stroke="#8888a0" stroke-width="1"/>
+  <path d="M653,122 L650,212 L670,212 L667,122 Q663,114 660,112 Q657,114 653,122Z" fill="#c8a840" stroke="#a88820" stroke-width="1.3"/>
+  <path d="M642,65 Q637,94 644,118 Q650,130 660,133 Q670,130 676,118 Q683,94 678,65 Q670,46 660,44 Q650,46 642,65Z" fill="#e8e2d6" stroke="#c4b09c" stroke-width="1.8"/>
+  <path d="M647,67 Q643,94 649,115 Q654,126 660,128 Q666,126 671,115 Q677,94 673,67 Q666,50 660,48 Q654,50 647,67Z" fill="#ede8de"/>
+  <path d="M650,80 Q653,60 657,50 Q660,44 663,43 Q660,48 657,58 Q654,71 652,84Z" fill="#fff" opacity="0.22"/>
+  <path d="M650,104 L658,116 L677,91" stroke="#d4a84b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="660" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#d4a84b" font-weight="bold">Постоянная коронка</text>
+  <text x="660" y="310" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#888">цирконий или</text>
+  <text x="660" y="330" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#888">металлокерамика</text>
+
+  <!-- Divider + notes -->
+  <line x1="100" y1="354" x2="700" y2="354" stroke="#d4a84b" stroke-width="0.8" opacity="0.3"/>
+  <text x="400" y="374" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#aaa" font-style="italic">Личный контроль хирурга-имплантолога на каждом этапе</text>
+  <text x="400" y="394" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#aaa" font-style="italic">При нехватке кости — синус-лифтинг или костная пластика до имплантации</text>
+</svg>
